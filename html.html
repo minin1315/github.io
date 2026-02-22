@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>スキャンページ</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #f5f5f5;
+    }
+    #scanButton {
+      font-size: 2.5rem;
+      padding: 2rem 4rem;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      transition: background 0.2s;
+    }
+    #scanButton:hover {
+      background: #388E3C;
+    }
+    #content {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+    #content img {
+      max-width: 90vw;
+      height: auto;
+      margin-bottom: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+  <!-- スキャンボタン -->
+  <button id="scanButton">Poke Scan!</button>
+
+  <!-- 画像と音声（最初は非表示） -->
+  <div id="content">
+    <img src="./test.png" alt="サンプル画像">
+    <audio id="audio" src="./025.mp3"></audio>
+  </div>
+
+  <script>
+    const scanButton = document.getElementById('scanButton');
+    const content = document.getElementById('content');
+    const audio = document.getElementById('audio');
+
+    scanButton.addEventListener('click', () => {
+      scanButton.style.display = 'none';   // ボタンを非表示
+      content.style.display = 'flex';      // 画像と音声を表示
+      audio.play();                        // 音声を再生
+    });
+  </script>
+</body>
+</html>
